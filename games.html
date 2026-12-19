@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیکسل‌بازار | فروشگاه بازی (نسخه دمو)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@property --h1{syntax:'<color>';inherits:true;initial-value:#24106B}
+@property --h2{syntax:'<color>';inherits:true;initial-value:#FF6B2C}
+:root{
+  --bg:#F5F1FB;--card:#FFFFFF;--ink:#1A0F2E;--muted:#6A6080;--line:#DDD5EB;
+  --accent:#FF6B2C;--on-accent:#1A0F2E;--hi:#1B78B3;--gold:#F5A400;--night:#0F0820;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#130B22;--card:#1D1331;--ink:#F3EEFF;--muted:#A99FC0;--line:#33264F;--hi:#7FD6FF;--gold:#FFC53D}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+section[id]{scroll-margin-top:84px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;padding:13px 28px;border-radius:999px;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn-accent{background:var(--accent);color:var(--on-accent)}
+.btn-accent:hover{background:#FF8350;box-shadow:0 8px 24px -8px var(--accent)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-ink{background:var(--ink);color:var(--bg);width:100%}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.px{width:28px;height:28px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px}
+.px i{background:var(--accent);border-radius:2px;animation:blink 3s steps(1) infinite}
+.px i:nth-child(2n){background:var(--hi)}
+.px i:nth-child(1){animation-delay:-.4s}.px i:nth-child(3){animation-delay:-1.1s}.px i:nth-child(5){animation-delay:-2s}.px i:nth-child(7){animation-delay:-.8s}.px i:nth-child(9){animation-delay:-2.4s}
+.px i:nth-child(4),.px i:nth-child(6){opacity:.25}
+@keyframes blink{50%{opacity:.25}}
+.demo-tag{font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+.nav{display:flex;gap:22px;color:var(--muted);font-weight:500;margin-inline-start:8px}
+.nav a:hover{color:var(--ink)}
+.spacer{margin-inline-start:auto}
+.ib{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--bg)}
+.ib svg{width:21px;height:21px}
+.ib.wish{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.ib.wish.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ib.wish svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.ib.wish.on svg{fill:currentColor}
+.ib b{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:12px;display:grid;place-items:center;padding-inline:5px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.ib b[data-n="0"]{transform:scale(0)}
+.progress{position:absolute;inset:auto 0 -1px 0;height:3px;background:var(--accent);transform-origin:right center;transform:scaleX(var(--p,0))}
+
+/* ---------- hero ---------- */
+.hero{
+  --h1:#24106B;--h2:#FF6B2C;
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 22% 25%, color-mix(in srgb,var(--h2) 55%,transparent), transparent),
+    linear-gradient(165deg,var(--h1),#0B0614 92%);
+  transition:--h1 .9s ease,--h2 .9s ease;
+  padding:56px 0 28px;
+}
+.sp{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:0;animation:drift var(--t) linear infinite;animation-delay:var(--dl);pointer-events:none;transform:translate(calc(var(--px,0)*var(--z)*1px),calc(var(--py,0)*var(--z)*1px))}
+@keyframes drift{0%{opacity:0;margin-top:0}20%{opacity:.8}100%{opacity:0;margin-top:-160px}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;min-height:470px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:14px}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.4}}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:900;line-height:1.3;margin:14px 0 10px;letter-spacing:-.5px}
+.hero h1 .w{display:inline-block;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.08s)}
+@keyframes rise{from{opacity:0;transform:translateY(.7em) rotate(3deg)}}
+.hero .desc{max-width:46ch;color:rgba(255,255,255,.82);font-size:17px;min-height:3.6em}
+.hmeta{display:flex;align-items:center;gap:14px;margin:14px 0 8px;font-size:14px;color:rgba(255,255,255,.8)}
+.stars{background:linear-gradient(270deg,var(--gold) var(--r),rgba(128,120,150,.45) var(--r));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px;font-size:17px;white-space:nowrap}
+.hprice{display:flex;align-items:center;gap:14px;margin:16px 0 22px;flex-wrap:wrap}
+.hprice s{opacity:.6;font-size:17px}
+.hprice b{font-size:36px;font-weight:900}
+.hprice b small{font-size:14px;font-weight:400;margin-inline-start:6px;opacity:.75}
+.offb{background:var(--accent);color:var(--on-accent);font-weight:900;padding:2px 14px;border-radius:10px;font-size:18px;transform:rotate(-4deg)}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.swap{animation:fadeup .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}}
+
+.box3d{perspective:1100px;display:grid;place-items:center}
+.bob{animation:bob 5s ease-in-out infinite;width:min(340px,78%)}
+@keyframes bob{50%{translate:0 -14px}}
+.face{
+  position:relative;aspect-ratio:5/6;border-radius:20px;overflow:hidden;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;
+  box-shadow:0 40px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.18);
+}
+.face svg{width:100%;height:100%;display:block}
+.face::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.4),transparent 55%);mix-blend-mode:overlay;pointer-events:none}
+
+.rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.rail button{display:flex;align-items:center;gap:12px;text-align:start;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);cursor:pointer;color:#fff;position:relative;overflow:hidden;transition:background .25s,border-color .25s}
+.rail button:hover{background:rgba(255,255,255,.12)}
+.rail button.active{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5)}
+.rail .mini{width:38px;height:46px;border-radius:8px;overflow:hidden;flex:none}
+.rail .mini svg{width:100%;height:100%;display:block}
+.rail strong{font-size:15px;line-height:1.5}
+.pb{position:absolute;inset:auto 0 0 0;height:3px;background:rgba(255,255,255,.15)}
+.pb i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:right center}
+.rail button.active .pb i{animation:fill 6.5s linear forwards}
+.hero-grid:hover ~ .rail .pb i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+
+/* ---------- sale band ---------- */
+.band{position:relative;background:var(--accent);color:var(--on-accent);overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(26,15,46,.08) 0 24px,transparent 24px 48px);animation:stripes 3s linear infinite}
+@keyframes stripes{to{background-position:96px 0}}
+.band .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px}
+.band h2{font-size:clamp(20px,3vw,30px);font-weight:900;line-height:1.4}
+.band p{font-size:14px;opacity:.85}
+.clock{display:flex;gap:10px;direction:ltr}
+.unit{display:grid;justify-items:center}
+.unit .n{min-width:64px;padding:6px 8px;text-align:center;font-size:32px;font-weight:900;border-radius:14px;background:var(--night);color:#fff;font-variant-numeric:tabular-nums;line-height:1.4}
+.unit small{font-size:12px;font-weight:700;margin-top:2px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:30px 16px;text-align:center;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-size:34px;font-weight:900;line-height:1.3}
+.stat span{color:var(--muted);font-size:14px}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- catalog ---------- */
+.sec{padding:64px 0 10px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.sec-h h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;line-height:1.4}
+.sec-h p{color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px}
+.tools input{flex:1 1 220px;max-width:320px}
+.tools input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chips button{cursor:pointer;padding:7px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px;transition:background .15s,color .15s,border-color .15s}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.gcard{opacity:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.gcard.in{opacity:1;animation:pop .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.95)}}
+@media (hover:hover){.gcard:hover{transform:translateY(-6px);border-color:var(--c2,var(--accent));box-shadow:0 22px 40px -22px var(--c2,#000)}}
+.cw{position:relative}
+.cov{display:block;position:relative;width:100%;aspect-ratio:5/4.6;border:0;padding:0;overflow:hidden;cursor:pointer;background:var(--c1)}
+.cov svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(130%);transition:transform .8s ease}
+.quick{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-weight:700;font-size:14px;background:rgba(10,6,20,.78);color:#fff;transform:translateY(101%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:2}
+@media (hover:hover){
+  .gcard:hover .cov svg{transform:scale(1.12) rotate(-1.5deg)}
+  .gcard:hover .cov::after{transform:translateX(-130%)}
+  .gcard:hover .quick{transform:none}
+}
+.cov:focus-visible .quick{transform:none}
+.off{position:absolute;top:12px;right:12px;z-index:2;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:13px;padding:1px 12px;border-radius:999px}
+.heart{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(10,6,20,.55);color:#fff;backdrop-filter:blur(4px);transition:transform .2s,background .2s}
+.heart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill .2s}
+.heart:hover{transform:scale(1.12)}
+.heart.on{background:var(--accent);color:var(--on-accent)}
+.heart.on svg{fill:currentColor}
+.gi{display:flex;flex-direction:column;gap:2px;padding:14px 16px 16px;flex:1}
+.plats{display:flex;gap:6px}
+.plats i{font-style:normal;font-size:11px;font-weight:700;padding:0 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.gi h3{font-size:18px;font-weight:700;line-height:1.6;cursor:pointer}
+.gi h3:hover{color:var(--hi)}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.meta .gn{margin-inline-start:auto}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.pr{display:flex;flex-direction:column;line-height:1.4}
+.pr s{font-size:12px;color:var(--muted)}
+.pr b{font-size:18px;font-weight:900}
+.pr b span{font-size:11px;font-weight:400;color:var(--muted);margin-inline-start:4px}
+.add{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:14px;padding:6px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.add:hover{background:var(--ink);color:var(--bg)}
+.add:active{transform:scale(.92)}
+.add.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.none{text-align:center;color:var(--muted);padding:50px 0}
+.none button{margin-top:10px;border:1px solid var(--line);background:var(--card);padding:6px 20px;border-radius:999px;cursor:pointer}
+
+/* ---------- bestsellers ---------- */
+.rank-list{display:grid;gap:12px}
+.rank{display:grid;grid-template-columns:64px 60px 1fr auto;align-items:center;gap:16px;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:border-color .2s,transform .2s}
+.rank:hover{border-color:var(--accent);transform:translateX(-4px)}
+.rank .n{font-size:46px;font-weight:900;line-height:1;text-align:center;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.rank:nth-child(1) .n{-webkit-text-stroke-color:var(--accent)}
+.rank .mini{width:60px;height:64px;border-radius:12px;overflow:hidden}
+.rank .mini svg{width:100%;height:100%;display:block}
+.rank b{display:block;font-size:17px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:linear-gradient(270deg,var(--accent),var(--hi));border-radius:4px;transform:scaleX(0);transform-origin:right center;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .2s}
+.in .bar i,.shown .bar i{transform:scaleX(var(--w))}
+.rank small{color:var(--muted);font-size:13px}
+.rp{font-weight:900;white-space:nowrap}
+
+/* ---------- steps ---------- */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:26px}
+.steps .ln{position:absolute;top:0;inset-inline:0;height:4px;border-radius:2px;background:linear-gradient(270deg,var(--accent),var(--hi));transform:scaleX(0);transform-origin:right center;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.steps.in .ln{transform:scaleX(1)}
+.step{padding:6px 4px}
+.step span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:10px}
+.step h3{font-size:19px}
+.step p{color:var(--muted);font-size:15px}
+
+footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,6,20,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(410px,92vw);z-index:50;background:var(--bg);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(-104%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+body.open{overflow:hidden}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.d-head h2{font-size:20px;font-weight:900}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px}
+.x:hover{border-color:var(--ink)}
+.lines{flex:1;overflow:auto;padding:0 20px}
+.line{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line.new{animation:pop .4s cubic-bezier(.2,.8,.2,1) backwards}
+.line .sw{width:52px;height:56px;border-radius:12px}
+.line b{display:block;font-size:15px;line-height:1.6;margin-bottom:4px}
+.line .lp{font-weight:700;font-size:15px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.qty button{width:30px;height:28px;border:0;background:none;font-size:18px;cursor:pointer;border-radius:999px}
+.qty button:hover{background:var(--line)}
+.qty span{min-width:22px;text-align:center;font-size:14px}
+.d-empty{padding:40px 24px;color:var(--muted);text-align:center}
+.lines:not(:empty) ~ .d-empty{display:none}
+.d-foot{padding:16px 20px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.coupon{display:flex;gap:8px}
+.coupon input{flex:1;min-width:0;border:1px dashed var(--muted);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;direction:ltr;text-align:center;text-transform:uppercase}
+.coupon button{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
+.cmsg{font-size:13px;color:var(--hi);min-height:1.4em}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+.tot b{font-size:22px;font-weight:900}
+.tot small{font-size:12px;color:var(--muted);font-weight:400}
+.dis{color:var(--hi);font-size:14px}
+
+/* ---------- dialog ---------- */
+dialog{border:0;padding:0;margin:auto;width:min(920px,94vw);max-height:92vh;border-radius:26px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,6,20,.72);backdrop-filter:blur(6px)}
+dialog[open]{animation:dlgin .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes dlgin{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.dlg-in{position:relative;display:grid;grid-template-columns:.9fr 1.1fr}
+.dlg-in .x{position:absolute;top:14px;left:14px;z-index:5;background:rgba(10,6,20,.6);color:#fff;border-color:transparent}
+.d-art{background:var(--night);padding:22px;display:grid;gap:12px;align-content:start}
+.d-main{aspect-ratio:5/6;border-radius:18px;overflow:hidden}
+.d-main svg{width:100%;height:100%;display:block;transition:filter .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.d-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.d-thumbs button{aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:none;opacity:.6;transition:opacity .2s,border-color .2s}
+.d-thumbs button[aria-pressed="true"]{border-color:var(--accent);opacity:1}
+.d-thumbs svg{width:100%;height:100%;display:block;object-fit:cover}
+.d-info{padding:30px 30px 26px;display:flex;flex-direction:column;gap:12px}
+.d-info h2{font-size:30px;font-weight:900;line-height:1.4;padding-inline-end:30px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:12px;font-weight:700;padding:1px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.rate{display:flex;align-items:center;gap:12px}
+.rate .big{font-size:34px;font-weight:900;line-height:1}
+.rbars{display:grid;gap:3px;flex:1;max-width:260px}
+.rb{display:grid;grid-template-columns:14px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.rb .bar{margin:0;height:6px}
+.d-info p.txt{color:var(--muted);font-size:15px}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;font-size:14px}
+.specs div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:2px}
+.specs dt{color:var(--muted)}
+.specs dd{font-weight:700}
+.d-buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:8px}
+.d-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- toast & live ---------- */
+.toast{position:fixed;inset-inline:0;bottom:24px;margin-inline:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 24px;border-radius:999px;font-weight:500;font-size:15px;z-index:70;transform:translateY(140px);transition:transform .45s cubic-bezier(.2,.9,.3,1.25);text-align:center}
+.toast.show{transform:none}
+dialog .toast{position:sticky;display:block;bottom:16px;margin-top:-60px}
+dialog .toast:not(.show){visibility:hidden}
+.live{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 14px 8px 18px;font-size:13px;max-width:320px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);transform:translateX(130%);transition:transform .55s cubic-bezier(.2,.9,.3,1.1)}
+.live.show{transform:none}
+.live .sw{width:36px;height:42px;border-radius:8px;flex:none}
+.live b{font-weight:700}
+.fly{position:fixed;top:0;left:0;width:30px;height:34px;border-radius:8px;border:2px solid #fff;z-index:60;pointer-events:none}
+.conf{position:fixed;top:0;left:0;width:9px;height:9px;border-radius:2px;z-index:80;pointer-events:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .nav,.demo-tag{display:none}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .box3d{order:-1}
+  .bob{width:min(230px,60%)}
+  .rail{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr}
+  .dlg-in{grid-template-columns:1fr}
+  .d-main{aspect-ratio:16/10}
+  .rank{grid-template-columns:44px 48px 1fr;gap:12px}
+  .rank .rp{grid-column:2/-1}
+  .live{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#hero"><span class="px" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>پیکسل‌بازار <span class="demo-tag">نسخه دمو</span></a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="#sale">تخفیف‌ها</a>
+      <a href="#catalog">همه بازی‌ها</a>
+      <a href="#best">پرفروش‌ها</a>
+      <a href="#how">روش خرید</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="ib wish" id="wishBtn" type="button" aria-pressed="false" aria-label="فقط علاقه‌مندی‌ها">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 5 6.2 5c2 0 3.2 1 3.8 2 .6-1 1.8-2 3.8-2 3.4 0 5.3 3.4 3.8 6.8C19.5 16.4 12 21 12 21z"/></svg>
+      <b id="wishCount" data-n="0">۰</b>
+    </button>
+    <button class="ib" id="cartBtn" type="button" aria-label="سبد خرید">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17" cy="20.5" r="1"/></svg>
+      <b id="cartCount" data-n="0">۰</b>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero" aria-label="بازی‌های ویژه">
+    <div id="sparks" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid" id="heroGrid">
+        <div>
+          <span class="chip">پیشنهاد ویژه این هفته</span>
+          <h1 id="hTitle" aria-live="polite"></h1>
+          <p class="desc swap" id="hDesc"></p>
+          <div class="hmeta swap" id="hMeta"></div>
+          <div class="hprice swap" id="hPrice"></div>
+          <div class="hbtns">
+            <button class="btn btn-accent" id="hAdd" type="button">افزودن به سبد</button>
+            <button class="btn btn-ghost" id="hMore" type="button">دیدن جزئیات</button>
+          </div>
+        </div>
+        <div class="box3d" id="box3d"><div class="bob"><div class="face" id="hFace"></div></div></div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+
+  <!-- ===== SALE BAND ===== -->
+  <section class="band" id="sale" aria-label="تخفیف شگفت‌انگیز">
+    <div class="wrap">
+      <div>
+        <h2>تخفیف شگفت‌انگیز تا ۴۰٪</h2>
+        <p>با کد <b dir="ltr">GAME20</b> در سبد خرید، ۲۰٪ تخفیف اضافه بگیر.</p>
+      </div>
+      <div class="clock" role="timer" aria-label="زمان باقی‌مانده">
+        <div class="unit"><div class="n" id="tH">۰۰</div><small>ساعت</small></div>
+        <div class="unit"><div class="n" id="tM">۰۰</div><small>دقیقه</small></div>
+        <div class="unit"><div class="n" id="tS">۰۰</div><small>ثانیه</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv" data-to="12000" data-suffix="+"><b>۰</b><span>بازی در فروشگاه</span></div>
+      <div class="stat rv" data-to="850000" data-suffix="+"><b>۰</b><span>گیمر عضو</span></div>
+      <div class="stat rv" data-to="30" data-suffix=" ثانیه"><b>۰</b><span>تحویل کد بازی</span></div>
+      <div class="stat rv" data-to="98" data-suffix="٪"><b>۰</b><span>رضایت خریداران</span></div>
+    </div>
+  </div>
+
+  <!-- ===== CATALOG ===== -->
+  <section class="sec" id="catalog">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <div><h2>همه بازی‌ها</h2><p>همه کدها اورجینال و با تحویل آنی هستن.</p></div>
+      </div>
+      <div class="tools rv">
+        <input id="q" type="search" placeholder="جستجوی بازی…" aria-label="جستجوی بازی">
+        <select id="plat" aria-label="پلتفرم">
+          <option value="all">همه پلتفرم‌ها</option><option value="pc">PC</option><option value="ps">PS5</option><option value="xb">Xbox</option><option value="sw">Switch</option>
+        </select>
+        <select id="sort" aria-label="مرتب‌سازی">
+          <option value="pop">محبوب‌ترین</option><option value="off">بیشترین تخفیف</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option>
+        </select>
+      </div>
+      <div class="chips rv" id="chips" role="group" aria-label="ژانر"></div>
+      <div class="grid" id="grid"></div>
+      <div class="none" id="none" hidden>بازی‌ای با این فیلترها پیدا نشد.<br><button type="button" id="reset">پاک کردن فیلترها</button></div>
+    </div>
+  </section>
+
+  <!-- ===== BESTSELLERS ===== -->
+  <section class="sec" id="best">
+    <div class="wrap">
+      <div class="sec-h rv"><div><h2>پرفروش‌های این هفته</h2><p>رتبه‌بندی بر اساس تعداد فروش ۷ روز گذشته.</p></div></div>
+      <ol class="rank-list" id="rankList"></ol>
+    </div>
+  </section>
+
+  <!-- ===== HOW ===== -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-h rv"><h2>خرید در سه قدم</h2></div>
+      <div class="steps rv">
+        <i class="ln"></i>
+        <div class="step"><span>۱</span><h3>بازی رو انتخاب کن</h3><p>پلتفرم و ژانر رو فیلتر کن، جزئیات و امتیاز بازی رو ببین.</p></div>
+        <div class="step"><span>۲</span><h3>پرداخت امن</h3><p>کد تخفیف رو وارد کن و با درگاه بانکی پرداخت کن.</p></div>
+        <div class="step"><span>۳</span><h3>کد رو بگیر</h3><p>کد فعال‌سازی تا ۳۰ ثانیه بعد توی ایمیل و پنل شماست.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>پیکسل‌بازار، نسخه نمایشی. خرید و پرداخت واقعی انجام نمی‌شه.</div>
+    <div>پشتیبانی ۲۴ ساعته: support@pixelbazaar.example</div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="سبد خرید" inert>
+  <div class="d-head"><h2>سبد خرید</h2><button class="x" id="closeCart" type="button" aria-label="بستن">✕</button></div>
+  <ul class="lines" id="lines"></ul>
+  <p class="d-empty">سبد خالیه. یه بازی خوب پیدا کن.</p>
+  <div class="d-foot" id="foot" hidden>
+    <form class="coupon" id="coupon" novalidate><input id="code" placeholder="GAME20" aria-label="کد تخفیف"><button type="submit">اعمال</button></form>
+    <div class="cmsg" id="cmsg"></div>
+    <div class="tot dis" id="disRow" hidden><span>تخفیف کد</span><span id="disVal"></span></div>
+    <div class="tot"><span>جمع کل</span><b><span id="total">۰</span> <small>تومان</small></b></div>
+    <button class="btn btn-ink" id="checkout" type="button">پرداخت و دریافت کد</button>
+  </div>
+</aside>
+
+<!-- game dialog -->
+<dialog id="dlg" aria-label="جزئیات بازی">
+  <div class="dlg-in">
+    <button class="x" id="dClose" type="button" aria-label="بستن">✕</button>
+    <div class="d-art"><div class="d-main" id="dMain"></div><div class="d-thumbs" id="dThumbs"></div></div>
+    <div class="d-info" id="dInfo"></div>
+  </div>
+  <div class="toast" id="dToast" role="status"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="live" id="live" aria-hidden="true"></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hover=matchMedia('(hover:hover)').matches;
+const fa=n=>Number(n).toLocaleString('fa-IR');
+document.documentElement.classList.add('js');
+
+/* ---------- data ---------- */
+const GN={space:'علمی‌تخیلی',racing:'مسابقه‌ای',fantasy:'فانتزی',horror:'ترسناک',puzzle:'پازل',sport:'ورزشی'};
+const PL={pc:'PC',ps:'PS5',xb:'Xbox',sw:'Switch'};
+const G=[
+ {id:1,name:'افق خاموش',genre:'space',price:1200000,off:35,rate:4.7,sold:12400,plat:['pc','ps','xb'],c1:'#24106B',c2:'#FF6B2C',size:'۶۸ گیگابایت',desc:'کشتی‌ات رو از سکوت مطلق فضا عبور بده. هر سیاره یه راز داره و هر تصمیم، سرنوشت خدمه رو عوض می‌کنه.'},
+ {id:2,name:'تاخت شبانه',genre:'racing',price:850000,off:20,rate:4.5,sold:9800,plat:['pc','ps','xb','sw'],c1:'#0F3B7A',c2:'#FF3D6E',size:'۴۲ گیگابایت',desc:'مسابقه‌های خیابانی توی شهر خیس و پرنور. ماشینت رو بساز، خط ویژه رو پیدا کن و تا صبح نباز.'},
+ {id:3,name:'سلطان اژدها',genre:'fantasy',price:1500000,off:15,rate:4.9,sold:15200,plat:['pc','ps'],c1:'#3B1A5A',c2:'#FFB02E',size:'۹۰ گیگابایت',desc:'پادشاهی در حال سقوطه و آخرین اژدهاها بیدار شدن. یه حماسه ۶۰ ساعته با دنیای کاملاً باز.'},
+ {id:4,name:'سایه‌های متروک',genre:'horror',price:720000,off:40,rate:4.3,sold:6100,plat:['pc','xb'],c1:'#1A1F3A',c2:'#7BE0FF',size:'۳۵ گیگابایت',desc:'توی یه روستای خالی از آدم، چیزی داره تو رو نگاه می‌کنه. چراغ‌قوه‌ات رو خاموش نکن.'},
+ {id:5,name:'مکعب رؤیا',genre:'puzzle',price:240000,off:10,rate:4.6,sold:7300,plat:['pc','sw'],c1:'#0E6BA8',c2:'#FFD23F',size:'۲ گیگابایت',desc:'۲۰۰ پازل آرامش‌بخش با موسیقی زنده. مناسب یه قهوه و ده دقیقه وقت آزاد.'},
+ {id:6,name:'فوتبال حماسه',genre:'sport',price:1100000,off:0,rate:4.1,sold:8900,plat:['pc','ps','xb','sw'],c1:'#0B5D3B',c2:'#FFF2A8',size:'۵۵ گیگابایت',desc:'لیگ‌های فصل جدید، آنلاین ۱۱ نفره و گرافیک نزدیک به واقعیت. تیمت رو تا قهرمانی ببر.'},
+ {id:7,name:'ایستگاه زهره',genre:'space',price:980000,off:25,rate:4.4,sold:5400,plat:['pc','ps'],c1:'#3A0D4D',c2:'#4DE1FF',size:'۴۸ گیگابایت',desc:'یه ایستگاه فضایی، یه قطعی برق و هشت نفر که نباید همدیگه رو باور کنن.'},
+ {id:8,name:'افسانه نیلوفر',genre:'fantasy',price:640000,off:30,rate:4.8,sold:7800,plat:['pc','sw'],c1:'#0E4D4A',c2:'#FF8FA3',size:'۱۸ گیگابایت',desc:'یه ماجراجویی نقاشی‌وار توی مرداب‌های جادویی. داستانی گرم برای همه سنین.'}
+];
+const FEAT=[1,2,3];
+const byId=id=>G.find(g=>g.id===id);
+const final=g=>Math.round(g.price*(100-g.off)/100/1000)*1000;
+
+/* ---------- procedural cover art ---------- */
+let U=0;
+const stars=n=>Array.from({length:n},(_,i)=>`<circle cx="${(i*97+23)%300}" cy="${(i*61+11)%220}" r="${(i%3)*.5+.7}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`).join('');
+const SC={
+ space:(a,b,u)=>`<defs><radialGradient id="p${u}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></radialGradient></defs>${stars(46)}<circle cx="200" cy="150" r="72" fill="url(#p${u})"/><ellipse cx="200" cy="150" rx="122" ry="22" fill="none" stroke="#fff" stroke-width="5" opacity=".65" transform="rotate(-18 200 150)"/><path d="M62 310l24-74 24 74-24-14z" fill="#fff"/><path d="M86 300v34" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`,
+ racing:(a,b)=>`<circle cx="150" cy="168" r="64" fill="${b}"/><rect y="200" width="300" height="170" fill="#0B0614" opacity=".6"/><path d="M112 200h76l100 170H12z" fill="#150A22"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M150 208v12"/><path d="M150 236v22"/><path d="M150 276v34"/><path d="M150 330v40" opacity=".9"/></g><g stroke="#fff" opacity=".35" stroke-width="2"><path d="M20 120h60M230 90h60M40 160h40M220 140h70"/></g><rect x="122" y="290" width="56" height="28" rx="9" fill="${b}"/><rect x="132" y="282" width="36" height="14" rx="5" fill="#fff" opacity=".85"/>`,
+ fantasy:(a,b)=>`${stars(24)}<circle cx="86" cy="86" r="36" fill="#fff" opacity=".92"/><path d="M0 310L72 170l58 92 62-122L300 310z" fill="#000" opacity=".38"/><rect x="190" y="206" width="64" height="104" fill="#0B0614" opacity=".85"/><path d="M184 206l16-30 16 30zM226 206l16-38 16 38z" fill="#0B0614" opacity=".85"/><rect x="214" y="250" width="14" height="30" rx="7" fill="${b}"/><path d="M0 310h300v60H0z" fill="#0B0614" opacity=".7"/>`,
+ horror:(a,b)=>`<circle cx="214" cy="110" r="54" fill="#fff" opacity=".88"/><path d="M62 370V220M62 262L30 222M62 242L98 200M62 292L104 264" stroke="#07030D" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="90" cy="330" rx="140" ry="22" fill="#fff" opacity=".1"/><ellipse cx="230" cy="300" rx="120" ry="18" fill="#fff" opacity=".12"/><circle cx="152" cy="296" r="6" fill="${b}"/><circle cx="172" cy="296" r="6" fill="${b}"/>`,
+ puzzle:(a,b)=>Array.from({length:16},(_,i)=>i===10?'':`<rect x="${34+(i%4)*62}" y="${60+Math.floor(i/4)*62}" width="54" height="54" rx="12" fill="${i%3===0?b:'#fff'}" opacity="${i%3===0?.95:.18+(i%5)*.1}"/>`).join(''),
+ sport:(a,b)=>`<g fill="none" stroke="#fff" stroke-width="3" opacity=".75"><rect x="30" y="50" width="240" height="260" rx="6"/><path d="M30 180h240"/><circle cx="150" cy="180" r="38"/><rect x="95" y="50" width="110" height="46"/><rect x="95" y="264" width="110" height="46"/></g><circle cx="222" cy="120" r="18" fill="#fff"/><path d="M222 108l9 7-3 11h-12l-3-11z" fill="#15112A"/>`
+};
+const art=(g,flat)=>{
+  const u=++U;
+  return `<svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g.c1}"/><stop offset="1" stop-color="${flat?g.c1:g.c2}" stop-opacity="${flat?1:.85}"/></linearGradient></defs><rect width="300" height="360" fill="url(#g${u})"/>${SC[g.genre](g.c1,g.c2,u)}</svg>`;
+};
+const swatch=g=>`linear-gradient(160deg,${g.c1},${g.c2})`;
+
+/* ---------- state ---------- */
+const S={genre:'all',plat:'all',sort:'pop',q:'',wishOnly:false,wish:new Set(),cart:new Map(),coupon:0};
+const heartSvg='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 5 6.2 5c2 0 3.2 1 3.8 2 .6-1 1.8-2 3.8-2 3.4 0 5.3 3.4 3.8 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+
+/* ---------- toast / confetti / fly / burst ---------- */
+const toastEl=$('#toast'),dlg=$('#dlg'),dToast=$('#dToast');let tt;
+const toast=msg=>{
+  const el=dlg.open?dToast:toastEl;
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(()=>{toastEl.classList.remove('show');dToast.classList.remove('show')},2200);
+};
+const confetti=el=>{
+  if(reduce)return;
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const cols=['#FF6B2C','#7FD6FF','#FFC53D','#ffffff','#FF3D6E'];
+  for(let i=0;i<36;i++){
+    const p=document.createElement('i');p.className='conf';p.style.background=cols[i%5];document.body.append(p);
+    const a=Math.random()*Math.PI*2,d=80+Math.random()*150;
+    p.animate([{transform:`translate(${x}px,${y}px) rotate(0deg)`},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d+100}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove();
+  }
+};
+const burst=el=>{
+  if(reduce)return;
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<10;i++){
+    const p=document.createElement('i');p.className='conf';p.style.cssText='width:7px;height:7px;border-radius:50%;background:#FF6B2C';document.body.append(p);
+    const a=i/10*Math.PI*2;
+    p.animate([{transform:`translate(${x}px,${y}px) scale(1)`},{transform:`translate(${x+Math.cos(a)*34}px,${y+Math.sin(a)*34}px) scale(0)`,opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>p.remove();
+  }
+};
+const cartBtn=$('#cartBtn');
+const fly=(from,g)=>{
+  if(reduce||dlg.open)return;
+  const a=from.getBoundingClientRect(),b=cartBtn.getBoundingClientRect();
+  const d=document.createElement('div');d.className='fly';d.style.background=swatch(g);document.body.append(d);
+  const x0=a.left+a.width/2-15,y0=a.top+a.height/2-17,x1=b.left+b.width/2-15,y1=b.top+b.height/2-17;
+  d.animate([{transform:`translate(${x0}px,${y0}px) scale(1) rotate(0)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-100}px) scale(1.25) rotate(-12deg)`,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.25) rotate(20deg)`,opacity:.5}],{duration:780,easing:'cubic-bezier(.5,0,.6,1)'}).onfinish=()=>{
+    d.remove();cartBtn.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-10deg)'},{transform:'scale(1)'}],{duration:380});
+  };
+};
+
+/* ---------- cart ---------- */
+const countEl=$('#cartCount'),lines=$('#lines'),totalEl=$('#total'),drawer=$('#drawer');
+let last=null,shown=0,raf;
+const tween=(el,to,from,dur=500)=>{
+  if(reduce){el.textContent=fa(to);return}
+  const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fa(Math.round(from+(to-from)*e));if(k<1)raf=requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+};
+const lineEl=i=>{
+  const li=document.createElement('li');li.className='line'+(i.g.id===last?' new':'');li.dataset.id=i.g.id;
+  li.innerHTML=`<span class="sw"></span><div><b></b><div class="qty"><button type="button" data-act="dec" aria-label="کم کردن">−</button><span>${fa(i.qty)}</span><button type="button" data-act="inc" aria-label="زیاد کردن">+</button></div></div><span class="lp">${fa(final(i.g)*i.qty)}</span>`;
+  $('.sw',li).style.background=swatch(i.g);$('b',li).textContent=i.g.name;
+  return li;
+};
+const renderCart=()=>{
+  const items=[...S.cart.values()];
+  const n=items.reduce((a,i)=>a+i.qty,0),sub=items.reduce((a,i)=>a+final(i.g)*i.qty,0);
+  const dis=Math.round(sub*S.coupon/1000)*1000,tot=sub-dis;
+  countEl.textContent=fa(n);countEl.dataset.n=n;
+  cartBtn.setAttribute('aria-label',`سبد خرید، ${fa(n)} کالا`);
+  lines.replaceChildren(...items.map(lineEl));
+  $('#foot').hidden=n===0;
+  $('#disRow').hidden=!dis;$('#disVal').textContent='−'+fa(dis);
+  tween(totalEl,tot,shown);shown=tot;
+};
+const addToCart=(id,src)=>{
+  const g=byId(id),it=S.cart.get(id)||{g,qty:0};
+  it.qty++;S.cart.set(id,it);last=id;renderCart();
+  if(src)fly(src,g);
+  toast(`«${g.name}» به سبد اضافه شد`);
+};
+lines.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const id=+b.closest('.line').dataset.id,it=S.cart.get(id);
+  it.qty+=b.dataset.act==='inc'?1:-1;if(it.qty<=0)S.cart.delete(id);
+  last=null;renderCart();
+});
+const openCart=v=>{
+  document.body.classList.toggle('open',v);drawer.inert=!v;
+  (v?$('#closeCart'):cartBtn).focus({preventScroll:true});
+};
+cartBtn.addEventListener('click',()=>openCart(true));
+$('#closeCart').addEventListener('click',()=>openCart(false));
+$('#scrim').addEventListener('click',()=>openCart(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))openCart(false)});
+$('#coupon').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=$('#code'),msg=$('#cmsg');
+  if(inp.value.trim().toUpperCase()==='GAME20'){
+    S.coupon=.2;msg.textContent='کد اعمال شد: ۲۰٪ تخفیف اضافه';renderCart();confetti($('#coupon button'));
+  }else{
+    S.coupon=0;msg.textContent='این کد معتبر نیست. کد نمونه: GAME20';renderCart();
+    if(!reduce)inp.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:350});
+  }
+});
+$('#checkout').addEventListener('click',e=>{
+  confetti(e.currentTarget);
+  S.cart.clear();S.coupon=0;$('#cmsg').textContent='';$('#code').value='';last=null;renderCart();
+  toast('پرداخت انجام شد. کد بازی‌ها ایمیل شد (نمایشی)');
+  setTimeout(()=>openCart(false),1000);
+});
+
+/* ---------- wishlist ---------- */
+const wishBtn=$('#wishBtn'),wishCount=$('#wishCount');
+const toggleWish=(id,btn)=>{
+  const on=!S.wish.has(id);
+  on?S.wish.add(id):S.wish.delete(id);
+  wishCount.textContent=fa(S.wish.size);wishCount.dataset.n=S.wish.size;
+  if(on)burst(btn);
+  $$(`.heart[data-id="${id}"]`).forEach(h=>{h.classList.toggle('on',on);h.setAttribute('aria-pressed',on)});
+  if(S.wishOnly)renderGrid();
+};
+wishBtn.addEventListener('click',()=>{
+  S.wishOnly=!S.wishOnly;
+  wishBtn.classList.toggle('on',S.wishOnly);wishBtn.setAttribute('aria-pressed',S.wishOnly);
+  renderGrid();
+  if(S.wishOnly){$('#catalog').scrollIntoView({behavior:reduce?'auto':'smooth'});toast('فقط علاقه‌مندی‌ها نمایش داده می‌شه')}
+});
+
+/* ---------- catalog ---------- */
+const grid=$('#grid'),none=$('#none');
+const chips=$('#chips');
+chips.innerHTML=[['all','همه'],...Object.entries(GN)].map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+chips.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  S.genre=b.dataset.g;$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid();
+});
+$('#q').addEventListener('input',e=>{S.q=e.target.value.trim();renderGrid()});
+$('#plat').addEventListener('change',e=>{S.plat=e.target.value;renderGrid()});
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderGrid()});
+$('#reset').addEventListener('click',()=>{
+  Object.assign(S,{genre:'all',plat:'all',sort:'pop',q:'',wishOnly:false});
+  $('#q').value='';$('#plat').value='all';$('#sort').value='pop';
+  wishBtn.classList.remove('on');wishBtn.setAttribute('aria-pressed',false);
+  $$('button',chips).forEach(x=>x.setAttribute('aria-pressed',x.dataset.g==='all'));renderGrid();
+});
+
+const cardHTML=g=>{
+  const f=final(g),w=S.wish.has(g.id);
+  return `<article class="gcard" data-id="${g.id}" style="--c1:${g.c1};--c2:${g.c2}">
+  <div class="cw"><button class="cov" type="button" data-open aria-label="جزئیات ${g.name}">${art(g)}${g.off?`<span class="off">${fa(g.off)}٪ تخفیف</span>`:''}<span class="quick">مشاهده جزئیات</span></button>
+  <button class="heart${w?' on':''}" type="button" data-id="${g.id}" aria-pressed="${w}" aria-label="علاقه‌مندی">${heartSvg}</button></div>
+  <div class="gi"><div class="plats">${g.plat.map(p=>`<i>${PL[p]}</i>`).join('')}</div>
+  <h3 data-open>${g.name}</h3>
+  <div class="meta"><span class="stars" style="--r:${g.rate/5*100}%" aria-hidden="true">★★★★★</span><small>${fa(g.rate)}</small><small class="gn">${GN[g.genre]}</small></div>
+  <div class="buy"><div class="pr">${g.off?`<s>${fa(g.price)}</s>`:''}<b>${fa(f)}<span>تومان</span></b></div><button class="add" type="button">افزودن</button></div></div></article>`;
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target;
+  if(el.classList.contains('gcard')){
+    el.style.setProperty('--d',($$('.gcard').indexOf(el)%4*.08)+'s');
+    el.classList.add('in');
+    el.addEventListener('animationend',()=>el.style.removeProperty('--d'),{once:true});
+  }else{
+    el.style.transitionDelay=($$('.rv,.rank').indexOf(el)%4*.07)+'s';
+    el.classList.add('in');
+    if(el.dataset.to)countUp(el);
+    if(el.classList.contains('rank'))countUp($('.rs',el),true);
+  }
+  io.unobserve(el);
+}),{threshold:.15});
+const countUp=(el,raw)=>{
+  const to=+(raw?el.dataset.to:el.dataset.to),out=raw?el:$('b',el),suf=raw?'':(el.dataset.suffix||'');
+  if(reduce){out.textContent=fa(to)+suf+(raw?' فروش':'');return}
+  const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);out.textContent=fa(Math.round(to*e))+suf+(raw?' فروش':'');if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+};
+function renderGrid(){
+  let list=G.filter(g=>(S.genre==='all'||g.genre===S.genre)&&(S.plat==='all'||g.plat.includes(S.plat))&&(!S.q||g.name.includes(S.q))&&(!S.wishOnly||S.wish.has(g.id)));
+  const sorts={pop:(a,b)=>b.sold-a.sold,off:(a,b)=>b.off-a.off,low:(a,b)=>final(a)-final(b),high:(a,b)=>final(b)-final(a)};
+  list.sort(sorts[S.sort]);
+  grid.innerHTML=list.map(cardHTML).join('');
+  none.hidden=list.length>0;
+  $$('.gcard',grid).forEach(c=>io.observe(c));
+}
+grid.addEventListener('click',e=>{
+  const card=e.target.closest('.gcard');if(!card)return;
+  const id=+card.dataset.id;
+  const heart=e.target.closest('.heart');
+  if(heart){toggleWish(id,heart);return}
+  const add=e.target.closest('.add');
+  if(add){
+    addToCart(id,add);
+    add.classList.add('done');add.textContent='✓ اضافه شد';clearTimeout(add._t);
+    add._t=setTimeout(()=>{add.classList.remove('done');add.textContent='افزودن'},1300);return;
+  }
+  if(e.target.closest('[data-open]'))openGame(id);
+});
+
+/* ---------- bestsellers ---------- */
+const top=[...G].sort((a,b)=>b.sold-a.sold).slice(0,5);
+const maxSold=top[0].sold;
+$('#rankList').innerHTML=top.map((g,i)=>`<li class="rank" data-id="${g.id}" tabindex="0" role="button" aria-label="${g.name}" style="--w:${(g.sold/maxSold).toFixed(2)}"><span class="n">${fa(i+1)}</span><div class="mini">${art(g)}</div><div><b>${g.name}</b><div class="bar"><i></i></div><small class="rs" data-to="${g.sold}">۰ فروش</small></div><span class="rp">${fa(final(g))} تومان</span></li>`).join('');
+$('#rankList').addEventListener('click',e=>{const r=e.target.closest('.rank');if(r)openGame(+r.dataset.id)});
+$('#rankList').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.rank');if(r)openGame(+r.dataset.id)}});
+$$('.rank').forEach(r=>io.observe(r));
+$$('.rv').forEach(r=>io.observe(r));
+renderGrid();
+
+/* ---------- dialog ---------- */
+let cur=null;
+const dist=r=>{const w=[5,4,3,2,1].map(s=>Math.exp(-Math.pow(s-r-.35,2)/1.1)),t=w.reduce((a,b)=>a+b);return w.map(x=>Math.round(x/t*100))};
+const VAR=['','filter:hue-rotate(45deg) saturate(1.25);transform:scaleX(-1) scale(1.1)','filter:hue-rotate(-55deg) saturate(1.1);transform:scale(1.5) translateY(-6%)'];
+function openGame(id){
+  const g=byId(id);cur=g;const f=final(g);
+  $('#dMain').innerHTML=art(g);
+  $('#dThumbs').innerHTML=VAR.map((v,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}" aria-label="تصویر ${fa(i+1)}"><div style="${v};width:100%;height:100%">${art(g)}</div></button>`).join('');
+  const d=dist(g.rate);
+  $('#dInfo').innerHTML=`<h2>${g.name}</h2>
+  <div class="tags"><i>${GN[g.genre]}</i>${g.plat.map(p=>`<i>${PL[p]}</i>`).join('')}</div>
+  <div class="rate"><div><div class="big">${fa(g.rate)}</div><span class="stars" style="--r:${g.rate/5*100}%">★★★★★</span></div>
+  <div class="rbars">${d.map((p,i)=>`<div class="rb"><span>${fa(5-i)}</span><div class="bar"><i style="--w:${p/100}"></i></div><span>${fa(p)}٪</span></div>`).join('')}</div></div>
+  <p class="txt">${g.desc}</p>
+  <dl class="specs"><div><dt>حجم</dt><dd>${g.size}</dd></div><div><dt>زبان</dt><dd>زیرنویس فارسی</dd></div><div><dt>تحویل</dt><dd>کد آنی</dd></div><div><dt>فروش هفته</dt><dd>${fa(g.sold)}</dd></div></dl>
+  <div class="d-buy"><div class="pr">${g.off?`<s>${fa(g.price)} تومان</s>`:''}<b style="font-size:26px">${fa(f)}<span>تومان</span></b></div>
+  <div class="d-btns"><button class="btn btn-ghost" id="dWish" type="button" style="color:var(--ink);border-color:var(--line)">${S.wish.has(g.id)?'♥ در علاقه‌مندی‌ها':'♡ علاقه‌مندی'}</button><button class="btn btn-accent" id="dAdd" type="button">افزودن به سبد</button></div></div>`;
+  dlg.classList.remove('shown');
+  dlg.showModal();dlg.scrollTop=0;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>dlg.classList.add('shown')));
+}
+$('#dThumbs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('button',$('#dThumbs')).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const svg=$('#dMain svg'),v=VAR[+b.dataset.v];
+  svg.style.cssText=v;
+  if(!reduce)svg.animate([{opacity:.2},{opacity:1}],{duration:350});
+});
+$('#dInfo').addEventListener('click',e=>{
+  if(e.target.closest('#dAdd'))addToCart(cur.id,null);
+  const w=e.target.closest('#dWish');
+  if(w){toggleWish(cur.id,w);w.textContent=S.wish.has(cur.id)?'♥ در علاقه‌مندی‌ها':'♡ علاقه‌مندی'}
+});
+$('#dClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- hero ---------- */
+const hero=$('#hero'),rail=$('#rail'),hFace=$('#hFace'),hTitle=$('#hTitle');
+let hi=-1;
+rail.innerHTML=FEAT.map((id,i)=>{const g=byId(id);return `<button type="button" data-i="${i}" aria-label="نمایش ${g.name}"><span class="mini">${art(g)}</span><strong>${g.name}</strong><span class="pb"><i></i></span></button>`}).join('');
+const setHero=i=>{
+  hi=i;const g=byId(FEAT[i]),f=final(g);
+  hero.style.setProperty('--h1',g.c1);hero.style.setProperty('--h2',g.c2);
+  let wi=0;hTitle.replaceChildren();
+  g.name.split(' ').forEach(w=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--i',wi++);s.textContent=w;hTitle.append(s,' ')});
+  const swaps=[['#hDesc',g.desc],['#hMeta',`<span class="stars" style="--r:${g.rate/5*100}%">★★★★★</span><span>${fa(g.rate)} از ${fa(5)}</span><span>${GN[g.genre]}</span>`],['#hPrice',`${g.off?`<span class="offb">${fa(g.off)}٪</span><s>${fa(g.price)}</s>`:''}<b>${fa(f)}<small>تومان</small></b>`]];
+  swaps.forEach(([sel,html])=>{const el=$(sel);el.classList.remove('swap');void el.offsetWidth;el[sel==='#hDesc'?'textContent':'innerHTML']=html;el.classList.add('swap')});
+  hFace.innerHTML=art(g);
+  if(!reduce)hFace.animate([{opacity:0,transform:'translateX(60px) rotateY(-35deg) scale(.88)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});
+  $$('button',rail).forEach((b,k)=>b.classList.remove('active'));
+  void rail.offsetWidth;
+  $$('button',rail)[i].classList.add('active');
+};
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHero(+b.dataset.i)});
+rail.addEventListener('animationend',e=>{if(e.animationName==='fill')setHero((hi+1)%FEAT.length)});
+$('#hAdd').addEventListener('click',e=>addToCart(FEAT[hi],e.currentTarget));
+$('#hMore').addEventListener('click',()=>openGame(FEAT[hi]));
+setHero(0);
+
+/* sparks + parallax + 3D tilt */
+$('#sparks').innerHTML=Array.from({length:30},(_,i)=>`<span class="sp" style="--x:${(i*37)%100}%;--y:${30+(i*53)%70}%;--s:${2+(i%3)}px;--t:${5+(i%5)}s;--dl:${-(i%7)}s;--z:${(i%4+1)*3}"></span>`).join('');
+if(hover&&!reduce){
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+  const bx=$('#box3d');
+  bx.addEventListener('pointermove',e=>{
+    const r=hFace.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    hFace.style.setProperty('--ry',((x-.5)*26).toFixed(2)+'deg');
+    hFace.style.setProperty('--rx',((.5-y)*22).toFixed(2)+'deg');
+    hFace.style.setProperty('--gx',(x*100)+'%');hFace.style.setProperty('--gy',(y*100)+'%');
+  });
+  bx.addEventListener('pointerleave',()=>{hFace.style.setProperty('--ry','0deg');hFace.style.setProperty('--rx','0deg')});
+}
+
+/* ---------- countdown ---------- */
+let end=Date.now()+(3*3600+27*60+14)*1000;
+const pad=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const prev={};
+const tick=()=>{
+  let ms=end-Date.now();if(ms<=0){end=Date.now()+24*3600*1000;ms=end-Date.now()}
+  const s=Math.floor(ms/1000),v={tH:Math.floor(s/3600),tM:Math.floor(s%3600/60),tS:s%60};
+  for(const k in v){
+    if(prev[k]===v[k])continue;
+    const el=$('#'+k);el.textContent=pad(v[k]);
+    if(prev[k]!==undefined&&!reduce)el.animate([{transform:'translateY(-35%)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});
+    prev[k]=v[k];
+  }
+};
+tick();setInterval(tick,1000);
+
+/* ---------- scroll progress ---------- */
+const root=document.documentElement;
+const onScroll=()=>{const h=root.scrollHeight-innerHeight;root.style.setProperty('--p',h>0?(scrollY/h).toFixed(4):0)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- live purchase popups ---------- */
+const NAMES=['علی','سارا','مهدی','نگار','پوریا','الهام','کیان','مینا'];
+const CITIES=['تهران','شیراز','تبریز','اصفهان','مشهد','رشت','کرج','یزد'];
+const live=$('#live');
+const showLive=()=>{
+  if(!reduce&&!dlg.open&&!document.body.classList.contains('open')){
+    const g=G[Math.floor(Math.random()*G.length)];
+    live.innerHTML='<span class="sw"></span><span><b></b> از '+CITIES[Math.floor(Math.random()*CITIES.length)]+' همین الان «<b></b>» را خرید.</span>';
+    const bs=$$('b',live);bs[0].textContent=NAMES[Math.floor(Math.random()*NAMES.length)];bs[1].textContent=g.name;
+    $('.sw',live).style.background=swatch(g);
+    live.classList.add('show');setTimeout(()=>live.classList.remove('show'),4500);
+  }
+  setTimeout(showLive,10000+Math.random()*6000);
+};
+if(!reduce)setTimeout(showLive,7000);
+})();
+</script>
+</body>
+</html>
